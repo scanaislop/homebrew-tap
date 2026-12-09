@@ -1,8 +1,8 @@
 class Aislop < Formula
   desc "Scan your code for AI slop"
   homepage "https://scanaislop.com"
-  url "https://registry.npmjs.org/aislop/-/aislop-0.24.0.tgz"
-  sha256 "ca4dac7d4302f39dd41f1a7f2fc7d808b18ebf0a626a08260160591857572375"
+  url "https://registry.npmjs.org/aislop/-/aislop-0.24.1.tgz"
+  sha256 "397c740ea7c737782e2688d62e98c5469ad4c8ed877b00c11ca7482a597fa1f4"
   license "MIT"
 
   depends_on "golangci-lint"
