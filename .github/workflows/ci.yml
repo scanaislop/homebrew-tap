@@ -11,10 +11,13 @@ env:
 
 jobs:
   formula:
-    # Give retries a separate hosted runner pool when Apple Silicon capacity is exhausted.
-    runs-on: ${{ github.run_attempt > 1 && 'macos-15-intel' || 'macos-latest' }}
+    # Linux and Apple Silicon both have bottles for Node and golangci-lint.
+    runs-on: ${{ github.run_attempt > 1 && 'ubuntu-24.04' || 'macos-latest' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Add the preinstalled Linux Homebrew to PATH
+        if: runner.os == 'Linux'
+        run: echo "/home/linuxbrew/.linuxbrew/bin" >> "$GITHUB_PATH"
       - name: Check formula style
         run: brew style ./Formula/aislop.rb
       - name: Check release helper resets formula revision
